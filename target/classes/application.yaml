@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: practicaSpring
+  jpa:
+    database: POSTGRESQL
+    show-sql: true
+    generate-ddl: true
+    hibernate:
+      ddl-auto: update
+  sql:
+    init:
+      platform: postgres
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bancaapi-dev
+    username: postgres
+    password: admin
+  config:
+    activate:
+      on-profile: dev
+---
+spring:
+  application:
+    name: practicaSpring
+  jpa:
+    database: POSTGRESQL
+    show-sql: true
+    generate-ddl: true
+    hibernate:
+      ddl-auto: update
+  sql:
+    init:
+      platform: postgres
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bancaapi-qa
+    username: postgres
+    password: admin
+  config:
+    activate:
+      on-profile: qa
+
+#  h2:
+#    console:
+#      enabled: true
+#  datasource:
+#    url: jdbc:h2:mem:dbmallapp
+#    driver-class-name: org.h2.Driver
+#    username: sa
+#    password: password
+#  jpa:
+#    database-platform: org.hibernate.dialect.H2Dialect
+---
+
+server:
+  port: 8080
+spring:
+  profiles:
+    active: dev
